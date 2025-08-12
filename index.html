@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Félicitations Aya !</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .floating { 
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0;
+        }
+        .heart-beat {
+            animation: heartBeat 1.5s infinite;
+        }
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid orange;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: orange; }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        .animate-shake {
+            animation: shake 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-100 to-pink-100 min-h-screen font-sans">
+    <!-- Navigation -->
+    <nav class="bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-fire text-yellow-300 text-2xl"></i>
+                <span class="font-bold text-xl">Pour Aya</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="hover:text-yellow-200 transition">Accueil</a>
+                <a href="#achievements" class="hover:text-yellow-200 transition">Ses Notes</a>
+                <a href="#compliments" class="hover:text-yellow-200 transition">Compliments</a>
+                <a href="#surprise" class="hover:text-yellow-200 transition">Surprise</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-purple-600 px-4 py-2">
+            <a href="#home" class="block py-2 hover:text-yellow-200 transition">Accueil</a>
+            <a href="#achievements" class="block py-2 hover:text-yellow-200 transition">Ses Notes</a>
+            <a href="#compliments" class="block py-2 hover:text-yellow-200 transition">Compliments</a>
+            <a href="#surprise" class="block py-2 hover:text-yellow-200 transition">Surprise</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="py-16 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold text-purple-700 mb-6 typewriter">Aya, T'es Incroyable !</h1>
+            <p class="text-lg md:text-xl text-gray-700 mb-8">T'as claqué des notes de malade et je suis trop fier de toi !</p>
+            <div class="floating inline-block">
+                <img src="https://img.icons8.com/color/96/000000/trophy--v1.png" alt="Trophy" class="w-24 h-24 mx-auto"/>
+            </div>
+            <button id="confetti-btn" class="mt-8 bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transition transform hover:scale-105">
+                <i class="fas fa-heart mr-2"></i>Clique ici pour une surprise ?!
+            </button>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-16 bg-white bg-opacity-50 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-purple-700 mb-12">Tes Notes de Ouf !</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Subject 1 -->
+                <div class="bg-gradient-to-br from-purple-100 to-pink-100 p-6 rounded-xl shadow-md hover:shadow-xl transition">
+                    <div class="text-center">
+                        <i class="fas fa-square-root-alt text-purple-500 text-4xl mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Maths</h3>
+                        <div class="text-5xl font-bold text-pink-600 mb-2">18</div>
+                        <p class="text-gray-600">T'as presque cartonné, c'est déjà ouf !</p>
+                    </div>
+                </div>
+                
+                <!-- Subject 2 -->
+                <div class="bg-gradient-to-br from-purple-100 to-pink-100 p-6 rounded-xl shadow-md hover:shadow-xl transition">
+                    <div class="text-center">
+                        <i class="fas fa-language text-purple-500 text-4xl mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Anglais</h3>
+                        <div class="text-5xl font-bold text-pink-600 mb-2">19</div>
+                        <p class="text-gray-600">"Hello my name is Aya" - la bilingue !</p>
+                    </div>
+                </div>
+                
+                <!-- Subject 3 -->
+                <div class="bg-gradient-to-br from-purple-100 to-pink-100 p-6 rounded-xl shadow-md hover:shadow-xl transition">
+                    <div class="text-center">
+                        <i class="fas fa-atom text-purple-500 text-4xl mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Physique-Chimie</h3>
+                        <div class="text-5xl font-bold text-pink-600 mb-2">17</div>
+                        <p class="text-gray-600">T'as explosé le labo (au figuré) !</p>
+                    </div>
+                </div>
+
+                <!-- Subject 4 -->
+                <div class="bg-gradient-to-br from-purple-100 to-pink-100 p-6 rounded-xl shadow-md hover:shadow-xl transition">
+                    <div class="text-center">
+                        <i class="fas fa-dna text-purple-500 text-4xl mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">SVT</h3>
+                        <div class="text-5xl font-bold text-pink-600 mb-2">13</div>
+                        <p class="text-gray-600">Bon, on va pas tous devenir docteurs... </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-xl text-gray-700">"quand la vie te donne des controles , aya leur met des 18/20 ..parceque t'as la moyenne ..mais pas la moyenne vie!"</p>
+                <p class="text-lg text-gray-600 mt-2">- </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compliments Section -->
+    <section id="compliments" class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-purple-700 mb-12">Pourquoi T'es Trop Bien ?</h2>
+            
+            <div class="space-y-6">
+                <!-- Compliment 1 -->
+                <div class="flex items-start bg-white bg-opacity-70 p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="bg-pink-500 text-white p-3 rounded-full mr-4">
+                        <i class="fas fa-brain text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">T'es Super Intelligente</h3>
+                        <p class="text-gray-700">Des notes comme ça, c'est pas donné à tout le monde. T'as un cerveau qui déchire !</p>
+                    </div>
+                </div>
+                
+                <!-- Compliment 2 -->
+                <div class="flex items-start bg-white bg-opacity-70 p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="bg-purple-500 text-white p-3 rounded-full mr-4">
+                        <i class="fas fa-heart text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">T'as un Bon Fond</h3>
+                        <p class="text-gray-700">En plus d'être intelligente, t'es sympa et drôle. Le combo parfait !</p>
+                    </div>
+                </div>
+                
+                <!-- Compliment 3 -->
+                <div class="flex items-start bg-white bg-opacity-70 p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="bg-yellow-500 text-white p-3 rounded-full mr-4">
+                        <i class="fas fa-gamepad text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">T'es Une Pro du Free Fire</h3>
+                        <p class="text-gray-700">Entre tes skills en jeu (même si tu voles des kills hahaha) et à l'école, t'es vraiment une machine !</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Surprise Section -->
+    <section id="surprise" class="py-16 bg-gradient-to-r from-purple-100 to-pink-100 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold text-purple-700 mb-8">Un Petit Cadeau Pour Toi</h2>
+            
+            <div class="bg-white bg-opacity-80 rounded-xl p-8 shadow-lg max-w-2xl mx-auto">
+                <div class="heart-beat inline-block mb-6">
+                    <i class="fas fa-heart text-red-500 text-6xl"></i>
+                </div>
+                
+                <p class="text-lg text-gray-700 mb-6">
+                    Aya, je voulais juste te dire que t'es vraiment impressionnante. Bosser comme ça à ton âge, c'est rare. Continue comme ça, t'as un avenir de ouf devant toi !
+                </p>
+                
+                <p class="text-gray-600 mb-8">
+                    - Yasser
+                </p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <button class="compliment-btn bg-pink-100 hover:bg-pink-200 text-pink-700 py-2 px-4 rounded-full transition">
+                        <i class="fas fa-star mr-2"></i>Géniale
+                    </button>
+                    <button class="compliment-btn bg-purple-100 hover:bg-purple-200 text-purple-700 py-2 px-4 rounded-full transition">
+                        <i class="fas fa-brain mr-2"></i>Intelligente
+                    </button>
+                    <button class="compliment-btn bg-yellow-100 hover:bg-yellow-200 text-yellow-700 py-2 px-4 rounded-full transition">
+                        <i class="fas fa-laugh-beam mr-2"></i>Drôle
+                    </button>
+                    <button class="compliment-btn bg-blue-100 hover:bg-blue-200 text-blue-700 py-2 px-4 rounded-full transition">
+                        <i class="fas fa-gamepad mr-2"></i>Pro Gamer
+                    </button>
+                </div>
+                
+                <button onclick="askLikeSite()" class="inline-block bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transition transform hover:scale-105">
+                    <i class="fas fa-question-circle mr-2"></i>Do you like the site?
+                </button>
+                </div>
+                
+                <div id="dynamic-compliment" class="mt-8 p-4 bg-pink-50 rounded-lg hidden">
+                    <p id="compliment-text" class="text-pink-700 font-medium"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-purple-500 to-pink-500 text-white py-8 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="mb-4">Fait avec <i class="fas fa-heart text-red-300"></i> par Yasser pour Aya</p>
+            <div class="flex justify-center space-x-4">
+                <a href="#" class="text-white hover:text-yellow-200 transition">
+                <a href="#" class="text-white hover:text-yellow-200 transition">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Like Site Modal -->
+    <div id="likeModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold text-purple-700 mb-4">Do you like the site?</h3>
+            <div class="flex justify-center space-x-4 mt-6">
+                <button id="yesBtn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-full transition">
+                    Yes ❤️
+                </button>
+                <button id="noBtn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-6 rounded-full transition">
+                    No
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function askLikeSite() {
+            const modal = document.getElementById('likeModal');
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            
+            modal.classList.remove('hidden');
+            
+            yesBtn.addEventListener('click', function() {
+                modal.classList.add('hidden');
+                alert("Merci pour ton feedback ! ❤️ Je savais que tu dirais Oui !");
+            });
+            
+            noBtn.addEventListener('click', function() {
+                // Shake animation for "No" button
+                noBtn.classList.add('animate-shake');
+                setTimeout(() => {
+                    noBtn.classList.remove('animate-shake');
+                }, 500);
+            });
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Confetti effect
+        document.getElementById('confetti-btn').addEventListener('click', function() {
+            createConfetti();
+        });
+
+        function createConfetti() {
+            const emojis = ['❤️', '💖', '💕', '💗', '💓', '💞', '💝', '🌸', '🌺', '🌷', '🌼', '🌹', '💐', '🏵️'];
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.fontSize = Math.random() * 20 + 15 + 'px';
+                confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = -10 + 'px';
+                confetti.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+                
+                document.body.appendChild(confetti);
+                
+                const animationDuration = Math.random() * 3 + 2;
+                
+                confetti.style.transition = `top ${animationDuration}s linear, left ${animationDuration}s ease-in-out, opacity ${animationDuration}s linear`;
+                confetti.style.opacity = '1';
+                
+                setTimeout(() => {
+                    confetti.style.top = Math.random() * 100 + 'vh';
+                    confetti.style.left = (parseFloat(confetti.style.left) + (Math.random() - 0.5) * 200) + 'px';
+                    confetti.style.opacity = '0';
+                }, 10);
+                
+                setTimeout(() => {
+                    document.body.removeChild(confetti);
+                }, animationDuration * 1000);
+            }
+        }
+
+        // Compliment buttons
+        const compliments = [
+            "T'es vraiment unique en ton genre Aya !",
+            "T'as un charisme de malade !",
+            "Ton sourire doit illuminer toute une pièce !",
+            "T'es la meilleure joueuse de Free Fire que je connaisse !",
+            "Ton intelligence me bluffe à chaque fois !",
+            "T'as un humour trop cool !",
+            "T'es belle ET intelligente, le combo gagnant !",
+            "T'as un avenir brillant devant toi !",
+            "T'es la personne la plus motivée que je connaisse !",
+            "T'es trop forte en tout ce que tu fais !"
+        ];
+
+        document.querySelectorAll('.compliment-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const complimentContainer = document.getElementById('dynamic-compliment');
+                const complimentText = document.getElementById('compliment-text');
+                
+                // Get a random compliment
+                const randomCompliment = compliments[Math.floor(Math.random() * compliments.length)];
+                complimentText.textContent = randomCompliment;
+                
+                // Show the compliment
+                complimentContainer.classList.remove('hidden');
+                
+                // Hide after 5 seconds
+                setTimeout(() => {
+                    complimentContainer.classList.add('hidden');
+                }, 5000);
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                // Close mobile menu if open
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
